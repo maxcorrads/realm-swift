@@ -59,7 +59,9 @@ let package = Package(
             targets: ["RealmSwift"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/realm/realm-core.git", exact: coreVersion)
+        // Fork of realm-core v20.1.4 with an S2 patch for Xcode 27 libc++
+        // (realm/realm-swift#8827). Revert to upstream once fixed.
+        .package(url: "https://github.com/maxcorrads/realm-core.git", revision: "fae9f086bb9ee79d532ddb8b60e02bb8a7dd414a")
     ],
     targets: [
       .target(
